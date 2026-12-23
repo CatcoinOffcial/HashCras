@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>hashcrash</title>
+<meta name="description" content="hashcrash is a private memecoin launchpad on Solana. Launch on pump.fun, hold your bag as a private note.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' xmlns:c2pa='http://c2pa.org/manifest'><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphZTkyYjZiYy0zZDg0LTQ0MDYtYmM3OS02NjBlYmIxNTdjNmIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGG6NFDEXBTzhnZqYAp5hJ4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyNzkyYzgwMy0xOWYxLTQ3MDYtYWQzZS1iNTEyMjBjZmJhNWRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoG+Dnj6wYg/ZfD8ACPXCzmwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggVEE6BhWJF6zESVQEb6wi13HgfSfFSKMtnEu25mxJc4ikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKb7tL743Rl8HTfALH4YU1IAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRNAAAAAAAAAAAAAAAAAGRoYXNoWCDjYeP8qbSXPIxO9Fgu68NnO1WRp6ngoHVyi6BqmK/lRGRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBh7Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmFlOTJiNmJjLTNkODQtNDQwNi1iYzc5LTY2MGViYjE1N2M2Yi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmNkOWEyZGZiLTAzOTMtNDMxOC1iZTY1LTY4YTRlZjE1ZGUyNnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBUQToGFYkXrMRJVARvrCLXceB9J8VIoy2cS7bmbElziKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggz8sd5dxYLUXm/llawcefOhpGDppzQXhNA807LfKhWJiiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggY6xo3XgHWY80E3DNLd47pHiF7HjABoWK6VFUHRJh9lF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAWziULQ6kR8tZOm5a9Dl/B2gDZTfAO3ZB2Sqg70ufoBOkFWPQWIBzLnuLb2s1jYBjRodJ0GpHRmFLl3o8uG53U=</c2pa:manifest></metadata><rect width='64' height='64' fill='%23ff1a1a'/><text x='32' y='44' font-family='monospace' font-weight='700' font-size='34' text-anchor='middle' fill='%23ffe14d'>%23/</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one committed look, electric-blue screen with white ASCII. Fixed left sidebar (top bar on phones) + a main column that swaps views: home, launch, wallet, explorer, fees, docs. */
+:root{
+  --blue:#ff1a1a; --deep:#c40000; --line:#ff5a5a; --ink:#ffffff; --dim:#ffd6d6; --hot:#ffe14d; --bad:#fff0b3;
+  --display:"Rubik Mono One","Arial Black",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --side:248px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--blue)}
+body{color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.1}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.4rem,3.6vw,2.1rem);letter-spacing:.01em}
+h3{font-family:var(--mono);font-weight:600;font-size:1.05rem}
+p{margin:0;max-width:66ch}
+a{color:var(--hot)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+code{font-family:var(--mono);font-size:.9em}
+.label{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.mono{font-family:var(--mono)}
+.dim{color:var(--dim)}
+
+/* ---------- shell ---------- */
+.side{position:fixed;top:0;bottom:0;left:0;width:var(--side);background:var(--deep);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:22px;padding:calc(22px + env(safe-area-inset-top,0px)) 18px calc(22px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));z-index:20;overflow-y:auto}
+.brand{font-family:var(--display);font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand span{color:var(--hot)}
+.wbtn{font-family:var(--mono);font-weight:600;font-size:.88rem;background:var(--hot);color:var(--blue);border:2px solid var(--hot);padding:10px 12px;cursor:pointer;text-align:left;width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.wbtn:hover{background:var(--ink);border-color:var(--ink)}
+.wbtn.on{background:var(--blue);color:var(--ink);border-color:var(--ink)}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav a{font-family:var(--mono);font-size:.92rem;color:var(--ink);text-decoration:none;padding:9px 10px;display:flex;justify-content:space-between;align-items:center}
+.side nav a i{font-style:normal;color:var(--dim);font-size:.78rem}
+.side nav a:hover{background:var(--blue)}
+.side nav a.active{background:var(--ink);color:var(--blue)}
+.side nav a.active i{color:var(--deep)}
+.status b{font-family:var(--mono);color:var(--hot);font-weight:600;display:flex;align-items:center;gap:8px}
+.status b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot)}
+.xbtn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ink);text-decoration:none;border:2px solid var(--ink);background:transparent}
+.xbtn:hover{background:var(--ink);color:var(--deep)}
+.menu{display:none}
+.main{margin-left:var(--side);min-width:0}
+.view{min-width:0}
+.view[hidden]{display:none!important}
+.page{max-width:1000px;margin:0 auto;padding-block:56px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:40px}
+.opener{display:flex;flex-direction:column;gap:12px}
+.opener h1{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,5vw,3.1rem);line-height:1}
+.lead{font-size:1.1rem;color:var(--dim);max-width:60ch}
+@media (max-width:900px){
+  .side{position:sticky;top:0;bottom:auto;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));overflow:visible}
+  .brand{flex:1}
+  .wbtn{width:auto;font-size:.8rem;padding:8px 10px}
+  .menu{padding:7px 10px}
+  .wbtn .wsub{display:none}
+  .menu{display:inline-block;font-family:var(--mono);font-weight:600;background:var(--blue);color:var(--ink);border:1px solid var(--ink);padding:9px 12px;cursor:pointer}
+  .side nav{display:none;flex-basis:100%}
+  .side.open nav{display:flex}
+
+  .xbtn{margin-top:0;margin-left:auto;width:36px;height:36px}
+  .main{margin-left:0}
+}
+
+/* ---------- shared bits ---------- */
+.btn{font-family:var(--mono);font-weight:600;font-size:.95rem;border:2px solid var(--ink);background:var(--ink);color:var(--blue);padding:12px 20px;text-decoration:none;cursor:pointer;display:inline-block}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--hot);border-color:var(--hot);color:var(--blue)}
+.btn:disabled{opacity:.45;cursor:not-allowed;background:var(--ink);border-color:var(--ink);color:var(--blue)}
+.panel{background:var(--deep);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:860px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr}}
+@media (max-width:640px){.g2{grid-template-columns:1fr}}
+.stat{display:flex;flex-direction:column;gap:4px}
+.stat .n{font-family:var(--mono);font-size:1.9rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat .l{font-size:.82rem;color:var(--dim)}
+.kv{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed var(--line);padding-bottom:8px;font-size:.92rem}
+.kv:last-child{border-bottom:0;padding-bottom:0}
+.kv span{color:var(--dim)}
+.kv b{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.tablebox{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:500}
+td{font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+td.empty{color:var(--dim);text-align:center;padding:28px 14px;font-family:var(--mono);font-size:.85rem}
+.note{font-size:.85rem;color:var(--dim)}
+.foot{font-size:.82rem;color:var(--dim);border-top:1px solid var(--line);padding-top:20px}
+label.f{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:.82rem;color:var(--dim);min-width:0}
+label.f small{font-family:var(--body);font-size:.78rem}
+input[type=text],input[type=number],input[type=url],textarea,select{font-family:var(--mono);font-size:.95rem;background:var(--blue);color:var(--ink);border:1px solid var(--ink);padding:10px 12px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:96px;font-family:var(--body)}
+input::placeholder,textarea::placeholder{color:var(--dim);opacity:.8}
+.err{color:var(--bad);font-family:var(--body);font-size:.8rem;min-height:0}
+.toast{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--blue);font-family:var(--mono);font-size:.88rem;font-weight:600;padding:12px 16px;max-width:min(420px,calc(100vw - 32px));z-index:50;box-shadow:6px 6px 0 var(--deep)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.72rem;font-weight:600;padding:3px 9px;border:1px solid currentColor;white-space:nowrap}
+.chip.hot{color:var(--hot)}
+.chip.dimc{color:var(--dim)}
+
+/* ---------- lander (unchanged look) ---------- */
+.band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1040px;margin:0 auto}
+.hero{position:relative;overflow:hidden;padding-block:56px 64px}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.9}
+.hero .inner{position:relative;display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(3rem,11vw,8rem);line-height:.92;letter-spacing:-.01em}
+.hero h1 .crack{color:var(--hot)}
+.hero .sub{font-size:clamp(1.05rem,2.2vw,1.35rem);max-width:34ch;background:var(--blue);padding:4px 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.ghost{background:var(--blue)}
+.tag{font-family:var(--mono);font-size:.8rem;color:var(--dim);background:var(--blue)}
+section.band{padding-block:72px;border-top:1px solid var(--line)}
+section.band .inner{display:flex;flex-direction:column;gap:28px}
+.head{display:flex;flex-direction:column;gap:12px}
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.get article{background:var(--blue);padding:26px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.get .glyph{font-family:var(--mono);font-size:.85rem;color:var(--hot);white-space:pre;line-height:1.15}
+.get p{color:var(--dim)}
+@media (max-width:700px){.get{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{counter-increment:st;display:flex;flex-direction:column;gap:8px;border-top:2px solid var(--ink);padding-top:14px;min-width:0}
+.steps li::before{content:"0" counter(st);font-family:var(--mono);color:var(--hot);font-weight:600}
+.steps p{color:var(--dim);font-size:.95rem}
+@media (max-width:1100px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.steps{grid-template-columns:1fr}}
+.demo{background:var(--deep);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:18px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.controls label{font-family:var(--mono);font-size:.85rem;color:var(--dim)}
+.controls input[type=number]{width:9.5em}
+.controls select{width:auto}
+.out{font-family:var(--mono);font-size:.82rem;line-height:1.7;overflow-x:auto;background:var(--blue);border:1px solid var(--line);padding:14px;min-height:7.5em;white-space:pre}
+.out .m{color:var(--hot);font-weight:600}
+.out .d{color:var(--dim)}
+.win{font-family:var(--mono);font-size:.9rem;color:var(--hot)}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pane{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pane .out{min-height:9.5em}
+.pane.mine .out{border-color:var(--hot)}
+.leaf{display:block}
+.leaf.you{color:var(--hot);font-weight:600}
+@media (max-width:700px){.panes{grid-template-columns:1fr}}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.vs > div{background:var(--blue);padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.vs > div.us{background:var(--ink);color:var(--blue)}
+.vs ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:8px}
+.vs .us .label{color:var(--deep)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}}
+.cmp td:first-child{color:var(--dim);font-family:var(--mono);font-size:.85rem}
+.cmp td.no{color:var(--dim)}
+.cmp td.yes{color:var(--hot);font-weight:600}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.why div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.why b{font-family:var(--mono);font-size:1.8rem;font-weight:600;color:var(--hot)}
+.why p{color:var(--dim);font-size:.95rem}
+@media (max-width:700px){.why{grid-template-columns:1fr}}
+.home-foot{padding-block:32px 48px;border-top:1px solid var(--line)}
+
+/* ---------- launch ---------- */
+.launch{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:980px){.launch{grid-template-columns:1fr}}
+.drop{border:1px dashed var(--ink);padding:16px;display:flex;gap:14px;align-items:center;cursor:pointer;background:var(--blue)}
+.drop:hover{border-color:var(--hot)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.thumb{width:72px;height:72px;flex:none;background:var(--deep);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--mono);color:var(--dim);font-size:.75rem;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode label{border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;background:var(--blue)}
+.mode label b{font-family:var(--mono);font-size:.92rem}
+.mode label span{font-size:.82rem;color:var(--dim)}
+.mode input{position:absolute;opacity:0}
+.mode label:has(input:checked){border-color:var(--hot);box-shadow:inset 0 0 0 1px var(--hot)}
+.mode label:has(input:focus-visible){outline:2px solid var(--hot);outline-offset:2px}
+@media (max-width:520px){.mode{grid-template-columns:1fr}}
+.coin{display:flex;gap:14px;align-items:flex-start}
+.coin .thumb{width:96px;height:96px}
+.coin h3{font-family:var(--body);font-size:1.15rem;overflow-wrap:anywhere}
+.coin .tk{font-family:var(--mono);color:var(--hot);font-weight:600}
+.coin p{font-size:.88rem;color:var(--dim);overflow-wrap:anywhere}
+.curve{height:10px;background:var(--blue);border:1px solid var(--line)}
+.curve i{display:block;height:100%;width:0;background:var(--hot)}
+.result{font-family:var(--mono);font-size:.88rem;border:1px solid var(--hot);color:var(--hot);padding:12px 14px}
+ol.flow{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:8px;color:var(--dim);font-size:.92rem}
+ol.flow b{color:var(--ink);font-weight:600}
+
+/* ---------- wallet ---------- */
+.wlist{display:flex;flex-direction:column;gap:10px}
+.wrow{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:var(--blue);padding:14px 16px;flex-wrap:wrap}
+.wrow .nm{display:flex;flex-direction:column;gap:2px}
+.wrow .nm b{font-family:var(--mono);font-size:1rem}
+.wrow .nm span{font-size:.8rem;color:var(--dim)}
+.addr{font-family:var(--mono);font-size:1.05rem;overflow-wrap:anywhere}
+
+/* ---------- explorer ---------- */
+.search{display:flex;gap:10px;flex-wrap:wrap}
+.search input{flex:1 1 260px}
+.bar{height:16px;border:1px solid var(--line);background:repeating-linear-gradient(90deg,var(--deep) 0 6px,var(--blue) 6px 12px)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--dim)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:middle}
+
+/* ---------- docs ---------- */
+.docs{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:start}
+.toc{position:sticky;top:calc(24px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:1px;max-height:calc(100vh - 48px);overflow-y:auto;font-family:var(--mono);font-size:.82rem}
+.toc a{color:var(--dim);text-decoration:none;padding:6px 10px;border-left:1px solid var(--line)}
+.toc a:hover{color:var(--ink)}
+.toc a.active{color:var(--hot);border-left-color:var(--hot)}
+.toc .grp{color:var(--ink);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding:14px 10px 4px}
+.doc{display:flex;flex-direction:column;gap:48px;min-width:0}
+.doc section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:24px}
+.doc h2{font-size:1.45rem}
+.doc h4{margin:6px 0 0;font-family:var(--mono);font-size:.95rem;color:var(--hot)}
+.doc p,.doc li{color:var(--dim)}
+.doc p b,.doc li b{color:var(--ink);font-weight:600}
+.doc ul,.doc ol{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:6px;max-width:66ch}
+.doc pre{margin:0;background:var(--deep);border:1px solid var(--line);padding:16px;font-family:var(--mono);font-size:.82rem;line-height:1.65;overflow-x:auto;color:var(--ink)}
+.doc pre .c{color:var(--dim)}
+.doc details{border:1px solid var(--line);background:var(--deep);padding:12px 16px}
+.doc summary{cursor:pointer;font-family:var(--mono);font-weight:600;color:var(--ink)}
+.doc details p{margin-top:10px}
+.callout{border:1px solid var(--hot);padding:14px 16px;color:var(--ink);font-size:.92rem;max-width:72ch}
+.callout b{color:var(--hot)}
+dl.gloss{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:10px 18px;margin:0}
+dl.gloss dt{font-family:var(--mono);font-weight:600}
+dl.gloss dd{margin:0;color:var(--dim)}
+@media (max-width:900px){.docs{grid-template-columns:1fr}.toc{position:static;max-height:none;flex-direction:row;flex-wrap:wrap;gap:4px}.toc a{border:1px solid var(--line)}.toc .grp{display:none}}
+@media (max-width:520px){dl.gloss{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- multi-page additions ---------- */
+.side nav a{cursor:pointer}
+.banner{border:1px solid var(--hot);background:var(--deep);padding:14px 16px;font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+.banner b{color:var(--hot);font-family:var(--mono)}
+.banner code{background:var(--blue);padding:1px 6px}
+.mode label.off{opacity:.55;cursor:not-allowed}
+details.adv{border:1px dashed var(--line);padding:10px 14px}
+details.adv summary{cursor:pointer;font-family:var(--mono);font-size:.88rem}
+ol.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-family:var(--mono);font-size:.9rem;color:var(--dim)}
+ol.ticks li::before{content:"[ ]";margin-right:10px}
+ol.ticks li.run{color:var(--ink)}
+ol.ticks li.run::before{content:"[…]";color:var(--hot)}
+ol.ticks li.done{color:var(--ink)}
+ol.ticks li.done::before{content:"[x]";color:var(--hot)}
+ol.ticks li.fail{color:var(--bad)}
+ol.ticks li.fail::before{content:"[!]"}
+.result.bad{border-color:var(--bad);color:var(--bad)}
+.result a{color:var(--hot);overflow-wrap:anywhere}
+.f{font-family:var(--mono);font-size:.82rem;color:var(--dim)}
+.wbtn{text-decoration:none}
+[hidden]{display:none!important}
+
+</style>
+</head>
+<body data-page="home">
+<aside class="side" id="side"></aside>
+<main class="main">
+<header class="hero band">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="inner">
+    <span class="tag">// the private memecoin launchpad on Solana</span>
+    <h1>hash<br><span class="crack">crash</span></h1>
+    <p class="sub">Launch and trade memecoins nobody can track. Your bag is a private note, not a public wallet balance. No holder list for snipers, bundlers or copy-trade bots to farm.</p>
+    <div class="cta">
+      <a class="btn" href="#try">Make a private buy</a>
+      <a class="btn ghost" href="docs.html#d-wrap">Wrap a pump.fun coin</a>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="get"><div class="inner">
+  <div class="head">
+    <span class="label">What you get</span>
+    <h2>Trade like nobody's watching, because nobody can</h2>
+    <p>On every other launchpad, the moment you buy, bots know your wallet, your size and your history. hashcrash borrows the shielded-pool design that made Zcash famous and puts it under a bonding curve. The curve works the way you already know. The holder list is gone.</p>
+  </div>
+  <div class="get">
+    <article>
+      <span class="glyph">[ ???? ]</span>
+      <h3>Hidden holders</h3>
+      <p>Tokens you buy become private notes in a shared Merkle tree. Explorers see a tree of commitments, not a list of wallets and balances.</p>
+    </article>
+    <article>
+      <span class="glyph">[ x_x ]</span>
+      <h3>Snipe-proof launches</h3>
+      <p>Bots can't tell who loaded up early, which wallets are linked, or who is the dev. Nobody gets copy-traded, and no bundle is there to farm.</p>
+    </article>
+    <article>
+      <span class="glyph">[ pump → crash ]</span>
+      <h3>Make any pump.fun coin private</h3>
+      <p>Already holding a coin on pump.fun? Wrap it. Our vault holds the tokens and you hold a private note for your share. On pump.fun's holder list, you disappear into one vault.</p>
+    </article>
+    <article>
+      <span class="glyph">[ → 0xfresh ]</span>
+      <h3>Clean exits</h3>
+      <p>Sell with a zero-knowledge proof and send the SOL to any address you choose, including a brand-new one. Your buy wallet and your sell wallet never touch.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="how"><div class="inner">
+  <div class="head">
+    <span class="label">How it works</span>
+    <h2>Same curve, different receipt</h2>
+  </div>
+  <ol class="steps">
+    <li><h3>Buy</h3><p>Pay SOL into the bonding curve. Pay from shielded SOL through a relayer and your wallet never appears at all.</p></li>
+    <li><h3>Get a note</h3><p>Instead of tokens landing in your wallet, a commitment to your note joins the tree. Only your secret can open it.</p></li>
+    <li><h3>Hold or send</h3><p>Split, merge or send notes to friends inside the pool. Every holder of every coin hides in the same crowd.</p></li>
+    <li><h3>Sell</h3><p>Prove you own a note without saying which one. The program checks the proof, records a spent tag and pays out SOL.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="try"><div class="inner">
+  <div class="head">
+    <span class="label">Try it now</span>
+    <h2>Make a private buy in your browser</h2>
+    <p>This builds a real note in your browser: a random secret, a commitment that goes into the tree, and the spent tag you'd reveal when selling. The left side is everything the public can see. The right side never leaves your device.</p>
+  </div>
+  <div class="demo">
+    <div class="controls">
+      <label for="amt">Buy</label>
+      <input type="number" id="amt" value="5000000" min="1" step="1000">
+      <label for="tok">of</label>
+      <select id="tok"><option>$GHOST</option><option>$CRASH</option><option>$NOTE</option></select>
+      <button class="btn" id="buy" type="button">Buy privately</button>
+      <button class="btn ghost" id="sell" type="button" disabled>Sell note</button>
+    </div>
+    <div class="panes">
+      <div class="pane"><span class="label">What the chain sees</span><div class="out" id="pub" aria-live="polite"><span class="d">Press "Buy privately" to add a note to the tree.</span></div></div>
+      <div class="pane mine"><span class="label">What only you hold</span><div class="out" id="priv"><span class="d">Your note's secret will appear here.</span></div></div>
+    </div>
+    <p class="win" id="msg" hidden></p>
+  </div>
+  <p class="note">The demo uses SHA-256 for readability. The on-chain version uses Poseidon commitments and Groth16 proofs, which Solana can verify natively. The coins listed are examples.</p>
+</div></section>
+
+<section class="band" id="wrap"><div class="inner">
+  <div class="head">
+    <span class="label">Two ways in</span>
+    <h2>Launch here, or wrap what you already hold</h2>
+  </div>
+  <div class="vs">
+    <div>
+      <span class="label">Launch on hashcrash</span>
+      <ul>
+        <li>Create a coin with a pump.fun-style bonding curve</li>
+        <li>Private from the first buy, including the dev's</li>
+        <li>Every coin shares one pool, so even small launches have a big crowd to hide in</li>
+      </ul>
+    </div>
+    <div class="us">
+      <span class="label">Wrap a pump.fun coin</span>
+      <ul>
+        <li>Paste any pump.fun mint and buy through hashcrash</li>
+        <li>The vault buys and holds, and you get a private note</li>
+        <li>Unwrap anytime to get the real tokens back</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tablebox">
+    <table class="cmp">
+      <thead><tr><th></th><th>pump.fun</th><th>hashcrash</th></tr></thead>
+      <tbody>
+        <tr><td>Holder list</td><td class="no">Public, every wallet</td><td class="yes">None</td></tr>
+        <tr><td>Wallet tracking</td><td class="no">Easy</td><td class="yes">Nothing to track</td></tr>
+        <tr><td>Dev wallet visible</td><td class="no">Yes</td><td class="yes">No</td></tr>
+        <tr><td>Sell to a fresh address</td><td class="no">Manual, linkable</td><td class="yes">Built in, unlinkable</td></tr>
+        <tr><td>Price and trade sizes</td><td>Public</td><td>Public, the curve needs them</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="band"><div class="inner">
+  <div class="head">
+    <span class="label">Why Solana</span>
+    <h2>Privacy at memecoin speed</h2>
+  </div>
+  <div class="why">
+    <div><b>Groth16</b><p>Solana verifies zero-knowledge proofs natively, so a private sell costs about the same as a normal one.</p></div>
+    <div><b>Poseidon</b><p>A built-in syscall keeps the commitment tree cheap to update, even with thousands of notes per launch.</p></div>
+    <div><b>~400 ms</b><p>Slot times keep private trading close to the speed you're used to.</p></div>
+  </div>
+</div></section>
+
+<div class="home-foot band"><div class="inner"><p class="foot" style="border:0;padding:0">hashcrash is an independent project inspired by Zcash's shielded pool design. It is not affiliated with or endorsed by pump.fun, Zcash, Shielded Labs or Zooko Wilcox. Prices and trade sizes on the bonding curve are public. Memecoins are highly speculative and can go to zero.</p></div></div>
+
+</main>
+<script>
+/* hashcrash shared script: sidebar, wallet, toast, helpers. Loaded on every page. */
+(function () {
+  var PAGES = [
+    { id: 'home', href: 'index.html', label: 'Home', hint: '/' },
+    { id: 'launch', href: 'launch.html', label: 'Launch', hint: 'pump.fun' },
+    { id: 'explorer', href: 'explorer.html', label: 'Explorer', hint: '0 tx' },
+    { id: 'fees', href: 'fees.html', label: 'Fees', hint: '0' },
+    { id: 'docs', href: 'docs.html', label: 'Docs', hint: 'read' },
+    { id: 'wallet', href: 'wallet.html', label: 'Wallet', hint: 'on' }
+  ];
+  var current = document.body.getAttribute('data-page') || 'home';
+
+  /* ---------- sidebar ---------- */
+  var side = document.getElementById('side');
+  side.innerHTML =
+    '<a class="brand" href="index.html">hash<span>/</span>crash</a>' +
+    '<button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="side-nav">Menu</button>' +
+    '<nav id="side-nav" aria-label="Main">' +
+    PAGES.map(function (p) {
+      return '<a href="' + p.href + '"' + (p.id === current ? ' class="active" aria-current="page"' : '') + '>' +
+        p.label + ' <i' + (p.id === 'wallet' ? ' id="wnav"' : '') + '>' + p.hint + '</i></a>';
+    }).join('') +
+    '</nav>' +
+    '<a class="xbtn" href="https://x.com/RosellBuck" target="_blank" rel="noopener noreferrer" aria-label="Hashcrash on X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>';
+  var menu = document.getElementById('menu');
+  menu.addEventListener('click', function () {
+    var o = side.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(o));
+  });
+
+
+  /* ---------- toast ---------- */
+  var toastEl = document.createElement('div');
+  toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); toastEl.hidden = true;
+  document.body.appendChild(toastEl);
+  var toastT;
+  function toast(s) {
+    toastEl.textContent = s; toastEl.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.hidden = true; }, 3600);
+  }
+
+  /* ---------- helpers ---------- */
+  function shortAddr(a) { return a.slice(0, 4) + '…' + a.slice(-4); }
+  var B58 = /^[1-9A-HJ-NP-Za-km-z]+$/;
+  function classify(s) {
+    s = (s || '').trim(); if (!s) return null;
+    if (!B58.test(s)) return 'invalid';
+    if (s.length >= 32 && s.length <= 44) return 'address';
+    if (s.length >= 64 && s.length <= 88) return 'transaction signature';
+    return 'invalid';
+  }
+  function store(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; }
+  }
+
+  /* ---------- wallet ---------- */
+  var WALLETS = [
+    { id: 'phantom', name: 'Phantom', url: 'https://phantom.app/', get: function () { return window.phantom && window.phantom.solana && window.phantom.solana.isPhantom ? window.phantom.solana : null; } },
+    { id: 'solflare', name: 'Solflare', url: 'https://solflare.com/', get: function () { return window.solflare && window.solflare.isSolflare ? window.solflare : null; } },
+    { id: 'backpack', name: 'Backpack', url: 'https://backpack.app/', get: function () { return window.backpack || null; } }
+  ];
+  var listeners = [];
+  var HC = {
+    wallets: WALLETS, address: null, walletId: null, provider: null,
+    toast: toast, shortAddr: shortAddr, classify: classify, store: store,
+    onWallet: function (fn) { listeners.push(fn); fn(HC); },
+    connect: async function (w, silent) {
+      var p = null; try { p = w.get(); } catch (e) {}
+      if (!p) { if (!silent) toast(w.name + ' isn\'t installed in this browser.'); return false; }
+      try {
+        var r = await p.connect(silent ? { onlyIfTrusted: true } : undefined);
+        var pk = (r && r.publicKey) || p.publicKey;
+        if (!pk) throw new Error('No address returned');
+        HC.address = pk.toString(); HC.walletId = w.id; HC.provider = p;
+        store('hc_wallet', w.id);
+        if (!silent) toast('Connected ' + shortAddr(HC.address));
+        emit(); return true;
+      } catch (e) {
+        if (!silent) toast('Connection cancelled: ' + (e && e.message ? e.message : 'try again'));
+        return false;
+      }
+    },
+    disconnect: async function () {
+      try { if (HC.provider && HC.provider.disconnect) await HC.provider.disconnect(); } catch (e) {}
+      HC.address = null; HC.walletId = null; HC.provider = null; store('hc_wallet', null);
+      toast('Disconnected'); emit();
+    }
+  };
+  function emit() {
+    var on = !!HC.address;
+    document.getElementById('wnav').textContent = on ? 'on' : 'on';
+    listeners.forEach(function (fn) { fn(HC); });
+  }
+  window.HC = HC;
+
+  /* reconnect silently on every page if the user connected before */
+  window.addEventListener('load', function () {
+    var last = store('hc_wallet');
+    var w = WALLETS.filter(function (x) { return x.id === last; })[0];
+    if (w) setTimeout(function () { HC.connect(w, true); }, 150);
+  });
+})();
+
+</script>
+<script>
+/* hashcrash home: ASCII collision field + private note demo */
+(function(){
+  /* ---------- ASCII collision field ---------- */
+  var cv=document.getElementById('field'), ctx=cv.getContext('2d');
+  var ramp=' .*/1%}#0';
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W,H,cw=11,ch=15,cols,rows,dpr;
+  function size(){
+    var r=cv.getBoundingClientRect(); dpr=Math.min(window.devicePixelRatio||1,2);
+    W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    cols=Math.ceil(W/cw);rows=Math.ceil(H/ch);
+    ctx.font='600 12px "IBM Plex Mono", ui-monospace, monospace';ctx.textBaseline='top';
+  }
+  function hashNoise(x,y,t){var s=Math.sin(x*12.9898+y*78.233+t*.7)*43758.5453;return s-Math.floor(s)}
+  function frame(ts){
+    var t=reduce?2.2:ts/1000;
+    ctx.clearRect(0,0,W,H);
+    var R=Math.min(W,H*1.6)*0.22, cx=W*0.68, cy=H*0.5;
+    var sep=R*1.25*(0.55+0.45*Math.cos(t*0.45));
+    var ax=cx-sep, bx=cx+sep, ay=cy+Math.sin(t*0.6)*R*0.12, by=cy-Math.sin(t*0.6)*R*0.12;
+    var th=R*0.11;
+    for(var j=0;j<rows;j++){
+      var y=j*ch+ch/2;
+      for(var i=0;i<cols;i++){
+        var x=i*cw+cw/2;
+        var da=Math.hypot((x-ax)*0.85,y-ay), db=Math.hypot((x-bx)*0.85,y-by);
+        var ra=Math.exp(-Math.pow((da-R)/th,2)), rb=Math.exp(-Math.pow((db-R)/th,2));
+        var v=Math.max(ra,rb);
+        if(da<R&&db<R) v=Math.max(v,0.55+0.4*hashNoise(i,j,Math.floor(t*6)));
+        else if(da<R||db<R) v=Math.max(v,0.06*hashNoise(i,j,Math.floor(t*3)));
+        v+= (hashNoise(i,j,Math.floor(t*2))>0.985?0.35:0);
+        if(v<0.12) continue;
+        var k=Math.min(ramp.length-1,Math.floor(v*ramp.length));
+        var c=ramp[k]; if(c===' ') continue;
+        ctx.fillStyle=(da<R&&db<R&&v>0.7)?'#ffe14d':'rgba(255,255,255,'+Math.min(1,0.35+v*0.65).toFixed(2)+')';
+        ctx.fillText(c,i*cw,j*ch);
+      }
+    }
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  size(); window.addEventListener('resize',function(){size(); if(reduce) frame(0)});
+  if(reduce) frame(0); else requestAnimationFrame(frame);
+
+
+  /* ---------- private note demo ---------- */
+  var enc=new TextEncoder();
+  var pub=document.getElementById('pub'), priv=document.getElementById('priv'), msg=document.getElementById('msg');
+  var buyB=document.getElementById('buy'), sellB=document.getElementById('sell'), amt=document.getElementById('amt'), tok=document.getElementById('tok');
+  var leaves=[], note=null;
+  function rhex(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,function(b){return b.toString(16).padStart(2,'0')}).join('')}
+  async function sha(s){var b=await crypto.subtle.digest('SHA-256',enc.encode(s));return Array.from(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('')}
+  function short(h){return h.slice(0,16)+'…'+h.slice(-6)}
+  function fmt(x){return Number(x).toLocaleString('en-US')}
+  function drawTree(extra){
+    var s='tree leaves (other notes are random decoys):\n';
+    leaves.forEach(function(l,i){s+='<span class="leaf'+(l.you?' you':'')+'">#'+String(i).padStart(2,'0')+'  '+short(l.c)+'</span>'});
+    pub.innerHTML=s+(extra||'');
+  }
+  buyB.addEventListener('click',async function(){
+    try{
+      var a=Math.max(1,Math.floor(+amt.value||0)), t=tok.value;
+      var secret=rhex(32);
+      var c=await sha('note|'+t+'|'+a+'|'+secret);
+      var nf=await sha('nullifier|'+secret);
+      leaves=[];
+      var pos=2+Math.floor(Math.random()*4);
+      for(var i=0;i<8;i++){ leaves.push(i===pos?{c:c,you:true}:{c:rhex(32)}) }
+      note={a:a,t:t,secret:secret,c:c,nf:nf};
+      drawTree('\ncurve: someone bought '+fmt(a)+' '+t+'\nholder: <span class="d">unknown</span>');
+      priv.innerHTML='token    '+t+'\namount   '+fmt(a)+'\nsecret   '+short(secret)+'\nleaf     <span class="m">'+short(c)+'</span>\nspend tag (kept until you sell)\n         '+short(nf);
+      msg.hidden=false; msg.textContent='Bought. Your note is one of '+leaves.length+' leaves, and nothing on the left points to you.';
+      sellB.disabled=false;
+    }catch(e){ pub.innerHTML='<span class="d">Your browser blocked the crypto engine. Try a current Chrome, Firefox or Safari.</span>' }
+  });
+  sellB.addEventListener('click',function(){
+    if(!note) return;
+    drawTree('\nspent tags: <span class="m">'+short(note.nf)+'</span>\npayout: '+fmt(note.a)+' '+note.t+' worth of SOL → fresh address');
+    priv.innerHTML+='\n\n<span class="m">sold</span>  proof said "I own one of these leaves" and nothing else';
+    msg.textContent='Sold. The chain knows a note was spent, but not which leaf it was or who bought it.';
+    sellB.disabled=true; note=null;
+  });
+})();
+
+</script>
+</body>
+</html>
